@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Stopwatch</title>
+    <style>
+        /* 디자인은 마음에 드셨던 '안전 모드' 디자인 그대로 유지합니다 */
+        body {
+            background-color: #121212; 
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: sans-serif; 
+            user-select: none;
+        }
+
+        .time-box {
+            width: 300px;
+            height: 300px;
+            background-color: #333333; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            border: 1px solid #555555;
+            margin-bottom: 20px;
+        }
+
+        #display {
+            color: #ffffff;
+            font-family: monospace; 
+            font-size: 3.5rem;
+            font-weight: bold;
+        }
+
+        .control-panel {
+            width: 300px;
+            height: 60px;
+            background-color: #333333;
+            border: 1px solid #555555;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+            box-sizing: border-box;
+            border-radius: 8px;
+        }
+
+        .btn {
+            background: none;
+            border: none;
+            color: #cccccc; 
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 10px 20px;
+            flex: 1;
+        }
+
+        .btn:hover {
+            color: #ffffff;
+            background-color: #444444; 
+            border-radius: 5px;
+        }
+        
+        /* 버튼 눌렀을 때 효과 추가 (작동 확인용) */
+        .btn:active {
+            background-color: #666666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="time-box">
+        <span id="display">00:00:00</span>
+    </div>
+
+    <div class="control-panel">
+        <button class="btn" id="startBtn">시작</button>
+        <button class="btn" id="stopBtn">정지</button>
+        <button class="btn" id="resetBtn">재설정</button>
+    </div>
+
+    <script>
+        // 1. 요소들을 변수에 확실하게 담습니다.
+        const display = document.getElementById('display');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        let timer = null; 
+        let seconds = 0;
+        let isRunning = false;
+
+        // 2. 시간 형식을 00:00:00으로 만들어주는 함수
+        function updateDisplay() {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = seconds % 60;
+
+            const hStr = h < 10 ? "0" + h : h;
+            const mStr = m < 10 ? "0" + m : m;
+            const sStr = s < 10 ? "0" + s : s;
+
+            display.innerText = hStr + ":" + mStr + ":" + sStr;
+        }
+
+        // 3. 시작 버튼 기능
+        startBtn.addEventListener('click', function() {
+            if (isRunning) return; // 이미 돌고 있으면 무시
+            
+            isRunning = true;
+            timer = setInterval(function() {
+                seconds++;
+                updateDisplay();
+            }, 1000);
+        });
+
+        // 4. 정지 버튼 기능
+        stopBtn.addEventListener('click', function() {
+            if (!isRunning) return;
+            
+            isRunning = false;
+            clearInterval(timer); // 타이머 멈춤
+        });
+
+        // 5. 재설정 버튼 기능
+        resetBtn.addEventListener('click', function() {
+            // 일단 멈춤
+            isRunning = false;
+            clearInterval(timer);
+            
+            // 시간 0으로 초기화 및 화면 갱신
+            seconds = 0;
+            updateDisplay();
+        });
+
+    </script>
+</body>
+</html>
